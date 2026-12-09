@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart School Face - Dashboard</title>
+    <link rel="stylesheet" href="CSS/dashboard.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">◎</div>
+            <div>
+                <b>SMART</b>
+                <small>SCHOOL FACE</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU PRINCIPAL</p>
+
+        <nav>
+            <button class="nav active" data-view="inicio">▦ Dashboard</button>
+            <button class="nav" data-view="reconhecimento">◎ Reconhecimento</button>
+            <button class="nav" data-view="alunos">♙ Alunos</button>
+            <button class="nav" data-view="frequencia">▤ Frequência</button>
+            <button class="nav" data-view="relatorios">▥ Relatórios</button>
+        </nav>
+
+        <button class="logout" id="logout">↪ Sair</button>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+
+            <div>
+                <small>SISTEMA DE GESTÃO ESCOLAR</small>
+                <h2 id="headerTitle">Dashboard</h2>
+            </div>
+
+            <div class="profile">
+                <span class="profile-avatar">PL</span>
+                <span>
+                    <b>Prof. Lucas</b>
+                    <small>Administrador</small>
+                </span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+
+        <section class="view show" id="view-inicio">
+
+            <div class="intro">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Acompanhe os indicadores da escola.</p>
+                </div>
+                <span class="date" id="today"></span>
+            </div>
+
+            <div class="cards">
+
+                <article class="metric">
+                    <span>Total de alunos</span>
+                    <b id="total">320</b>
+                    <small>Alunos cadastrados</small>
+                </article>
+
+                <article class="metric">
+                    <span>Presentes hoje</span>
+                    <b class="green">278</b>
+                    <small>Dados demonstrativos</small>
+                </article>
+
+                <article class="metric">
+                    <span>Atrasados</span>
+                    <b class="orange">18</b>
+                    <small>Dados demonstrativos</small>
+                </article>
+
+                <article class="metric">
+                    <span>Ausentes</span>
+                    <b class="red">24</b>
+                    <small>Dados demonstrativos</small>
+                </article>
+
+            </div>
+
+            <div class="two-columns">
+
+                <article class="panel">
+                    <h3>Frequência semanal</h3>
+                    <p class="muted">Dados ilustrativos</p>
+
+                    <div class="chart">
+                        <div style="height:72%"><span>Seg</span></div>
+                        <div style="height:88%"><span>Ter</span></div>
+                        <div style="height:78%"><span>Qua</span></div>
+                        <div style="height:94%"><span>Qui</span></div>
+                        <div style="height:83%"><span>Sex</span></div>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <h3>Atividade recente</h3>
+
+                    <div class="activity">
+                        <b>Maria Eduarda</b>
+                        <span class="pill ok">Presente</span>
+                    </div>
+
+                    <div class="activity">
+                        <b>João Pedro</b>
+                        <span class="pill ok">Presente</span>
+                    </div>
+
+                    <div class="activity">
+                        <b>Ana Clara</b>
+                        <span class="pill warn">Atrasada</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- RECONHECIMENTO -->
+
+        <section class="view" id="view-reconhecimento">
+
+            <div class="intro">
+                <div>
+                    <h1>Reconhecimento facial</h1>
+                    <p>Simulação de identificação do aluno.</p>
+                </div>
+            </div>
+
+            <div class="two-columns">
+
+                <article class="panel scan-panel">
+
+                    <div class="scan-box">
+                        <div class="face">☺</div>
+                        <p id="scanMessage">Área de simulação da câmera</p>
+                    </div>
+
+                    <p class="muted">
+                        Esta demonstração não acessa a câmera.
+                    </p>
+
+                    <button class="main-btn" id="scanButton">
+                        Simular reconhecimento
+                    </button>
+
+                </article>
+
+                <article class="panel" id="scanResult">
+                    <h3>Resultado</h3>
+                    <p class="muted">Aguardando simulação.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ALUNOS -->
+
+        <section class="view" id="view-alunos">
+
+            <div class="intro">
+                <div>
+                    <h1>Alunos</h1>
+                    <p>Cadastro e gerenciamento de alunos.</p>
+                </div>
+
+                <button class="main-btn" id="showForm">
+                    + Novo aluno
+                </button>
+            </div>
+
+            <article class="panel">
+
+                <input
+                    class="search"
+                    id="searchStudent"
+                    placeholder="Buscar aluno ou turma..."
+                >
+
+                <form id="studentForm" class="student-form hidden">
+
+                    <input
+                        id="studentName"
+                        placeholder="Nome completo"
+                        required
+                    >
+
+                    <input
+                        id="studentClass"
+                        placeholder="Turma"
+                        required
+                    >
+
+                    <button class="main-btn" type="submit">
+                        Salvar
+                    </button>
+
+                </form>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ALUNO</th>
+                                <th>TURMA</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentRows"></tbody>
+                    </table>
+                </div>
+
+            </article>
+        </section>
+
+        <!-- FREQUÊNCIA -->
+
+        <section class="view" id="view-frequencia">
+
+            <div class="intro">
+                <div>
+                    <h1>Frequência</h1>
+                    <p>Registros demonstrativos de presença.</p>
+                </div>
+            </div>
+
+            <article class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ALUNO</th>
+                                <th>TURMA</th>
+                                <th>HORÁRIO</th>
+                                <th>SITUAÇÃO</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Maria Eduarda</td>
+                                <td>9º Ano A</td>
+                                <td>07:15</td>
+                                <td><span class="pill ok">Presente</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>João Pedro</td>
+                                <td>9º Ano A</td>
+                                <td>07:16</td>
+                                <td><span class="pill ok">Presente</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Ana Clara</td>
+                                <td>9º Ano B</td>
+                                <td>07:18</td>
+                                <td><span class="pill warn">Atrasada</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Pedro Henrique</td>
+                                <td>9º Ano B</td>
+                                <td>—</td>
+                                <td><span class="pill bad">Ausente</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <!-- RELATÓRIOS -->
+
+        <section class="view" id="view-relatorios">
+
+            <div class="intro">
+                <div>
+                    <h1>Relatórios</h1>
+                    <p>Indicadores ilustrativos da escola.</p>
+                </div>
+
+                <button class="main-btn" onclick="window.print()">
+                    Imprimir
+                </button>
+            </div>
+
+            <div class="cards">
+
+                <article class="metric">
+                    <span>Frequência média</span>
+                    <b>89%</b>
+                </article>
+
+                <article class="metric">
+                    <span>Total de registros</span>
+                    <b>6.240</b>
+                </article>
+
+                <article class="metric">
+                    <span>Turma em destaque</span>
+                    <b>9º A</b>
+                </article>
+
+            </div>
+
+            <article class="panel">
+                <h3>Frequência por turma</h3>
+
+                <p>9º Ano A — 95%</p>
+                <div class="progress"><i style="width:95%"></i></div>
+
+                <p>9º Ano B — 89%</p>
+                <div class="progress"><i style="width:89%"></i></div>
+
+                <p>9º Ano C — 84%</p>
+                <div class="progress"><i style="width:84%"></i></div>
+            </article>
+
+        </section>
+
+        <footer>
+            Smart School Face · Protótipo acadêmico
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
